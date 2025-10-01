@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centro de capacitación</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head><body>
+<!-- Encabezado global -->
+<header class="header">
+  <div class="brand">
+    <img src="media/logo1.png" alt="Logo">
+    <div>
+      <div style="font-size:11px;opacity:.85;font-weight:700">SISTEMA DE GESTIÓN</div>
+      <h1>Centro de capacitación</h1>
+    </div>
+  </div>
+  <button class="menu-trigger" onclick="toggleMenu()">⋮</button>
+</header>
+
+<!-- Menú desplegable -->
+<nav class="dropdown" id="menu">
+  <div class="group-title">Navegación</div>
+  <a href="registro.html">Registro</a>
+  <a href="login.html">Inicio de sesión</a>
+  <a href="mision.html">Misión</a>
+  <a href="vision.html">Visión</a>
+  <button onclick="toggleSub('sub-servicios')">Servicios ▸</button>
+  <div class="submenu" id="sub-servicios">
+    <a href="control-plagas.html">Control de plagas</a>
+    <a href="desinfeccion.html">Desinfección</a>
+    <a href="limpieza-tanques.html">Limpieza de tanques</a>
+    <a href="otros-servicios.html">Otros servicios</a>
+  </div>
+  <a href="gestion-clientes.html">Gestión de Clientes</a>
+  <a href="index.html">Gestión de Servicios</a>
+  <a href="tecnicas.html">Técnicas</a>
+  <button onclick="toggleSub('sub-reportes')">Reportes y Seguimiento ▸</button>
+  <div class="submenu" id="sub-reportes">
+    <a href="reportes.html#estadisticas">Estadísticas y gráficos</a>
+    <a href="reportes.html#mensuales">Reportes mensuales/anuales</a>
+    <a href="reportes.html#certificados">Certificados de aplicación</a>
+    <a href="reportes.html#agenda">Agenda / Calendario histórico</a>
+  </div>
+  <button onclick="toggleSub('sub-admin')">Pantalla Administrativa ▸</button>
+  <div class="submenu" id="sub-admin">
+    <a href="administrativa.html#inventario">Inventario</a>
+    <a href="administrativa.html#finanzas">Finanzas</a>
+    <a href="administrativa.html#rrhh">Recursos humanos</a>
+  </div>
+  <a href="soporte.html">Soporte / Chat interno</a>
+  <a href="capacitacion.html">Centro de capacitación</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="logout.html">Cerrar sesión</a>
+</nav>
+
+<div class="container">
+  <section class="grid">
+    <div class="card"><h3>Manual de bioseguridad</h3><p>PDF próximamente</p></div>
+    <div class="card"><h3>Buenas prácticas</h3><p>Video próximamente</p></div>
+    <div class="card"><h3>Uso de EPP</h3><p>Guía descargable</p></div>
+    <div class="card"><h3>Protocolos químicos</h3><p>Actualización 2025</p></div>
+  </section>
+</div>
+</body></html>

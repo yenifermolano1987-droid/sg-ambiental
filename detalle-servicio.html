@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detalle de Servicio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: #2e4d26;
+    color: white;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand img {
+    height: 45px;
+  }
+  .menu-trigger {
+    font-size: 22px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+  .container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+  .form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  .col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  input, select, textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  .btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #27ae60;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: #219150;
+  }
+  .btn.outline {
+    background: white;
+    color: #27ae60;
+    border: 2px solid #27ae60;
+  }
+  h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #2e4d26;
+  }
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  .table th, .table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+  }
+  .table th {
+    background: #f2f2f2;
+  }
+</style>
+</head>
+<body>
+<!-- Encabezado global -->
+<header class="header">
+  <div class="brand">
+    <img src="media/camaleon.png" alt="Logo">
+    <div>
+      <div style="font-size:11px;opacity:.85;font-weight:700">SISTEMA DE GESTIÓN</div>
+      <h1 style="margin:0;font-size:20px">Detalle del Servicio</h1>
+    </div>
+  </div>
+  <button class="menu-trigger" onclick="toggleMenu()">⋮</button>
+</header>
+
+<!-- Menú desplegable -->
+<nav class="dropdown" id="menu">
+  <div class="group-title">Navegación</div>
+  <a href="registro.html">Registro</a>
+  <a href="login.html">Inicio de sesión</a>
+  <a href="mision.html">Misión</a>
+  <a href="vision.html">Visión</a>
+  <button onclick="toggleSub('sub-servicios')">Servicios ▸</button>
+  <div class="submenu" id="sub-servicios">
+    <a href="control-plagas.html">Control de plagas</a>
+    <a href="desinfeccion.html">Desinfección</a>
+    <a href="limpieza-tanques.html">Limpieza de tanques</a>
+    <a href="otros-servicios.html">Otros servicios</a>
+  </div>
+  <a href="gestion-clientes.html">Gestión de Clientes</a>
+  <a href="index.html">Gestión de Servicios</a>
+  <a href="tecnicas.html">Técnicas</a>
+  <button onclick="toggleSub('sub-reportes')">Reportes y Seguimiento ▸</button>
+  <div class="submenu" id="sub-reportes">
+    <a href="reportes.html#estadisticas">Estadísticas y gráficos</a>
+    <a href="reportes.html#mensuales">Reportes mensuales/anuales</a>
+    <a href="reportes.html#certificados">Certificados de aplicación</a>
+    <a href="reportes.html#agenda">Agenda / Calendario histórico</a>
+  </div>
+  <button onclick="toggleSub('sub-admin')">Pantalla Administrativa ▸</button>
+  <div class="submenu" id="sub-admin">
+    <a href="administrativa.html#inventario">Inventario</a>
+    <a href="administrativa.html#finanzas">Finanzas</a>
+    <a href="administrativa.html#rrhh">Recursos humanos</a>
+  </div>
+  <a href="soporte.html">Soporte / Chat interno</a>
+  <a href="capacitacion.html">Centro de capacitación</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="logout.html">Cerrar sesión</a>
+</nav>
+
+<div class="container">
+  <div class="form">
+    <div class="row">
+      <div class="col">
+        <label>Cliente</label><input id="dCliente" disabled>
+      </div>
+      <div class="col">
+        <label>Tipo</label><input id="dTipo" disabled>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col"><label>Fecha</label><input id="dFecha" disabled></div>
+      <div class="col"><label>Hora</label><input id="dHora" disabled></div>
+    </div>
+    <label>Estado</label>
+    <select id="dEstado">
+      <option>Programado</option><option>En proceso</option><option>Completado</option><option>Cancelado</option>
+    </select>
+
+    <h3>Productos usados</h3>
+    <div class="row">
+      <div class="col"><input id="prodNombre" placeholder="Nombre del producto"></div>
+      <div class="col"><input id="prodCant" placeholder="Cantidad"></div>
+      <div class="col"><button class="btn" id="addProd" type="button">Añadir</button></div>
+    </div>
+    <table class="table" id="prodTabla"><thead><tr><th>Producto</th><th>Cantidad</th></tr></thead><tbody></tbody></table>
+
+    <h3>Fotos</h3>
+    <input type="file" id="fotos" accept="image/*" multiple>
+
+    <h3>Firma del cliente</h3>
+    <canvas id="firma" width="600" height="180" style="border:1px dashed #cfeec2;border-radius:10px;background:#fff"></canvas>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="btn" id="limpiarFirma" type="button">Limpiar</button>
+      <button class="btn outline" id="guardarFirma" type="button">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import {store} from './app.js';
+const params = new URLSearchParams(location.search);
+const id = params.get('id');
+let servicios = store.get('servicios', []);
+let s = servicios.find(x=>x.id===id);
+if(!s){ alert('Servicio no encontrado'); location.href='historial-servicios.html'; }
+document.getElementById('dCliente').value = s.cliente;
+document.getElementById('dTipo').value = s.tipo;
+document.getElementById('dFecha').value = s.fecha;
+document.getElementById('dHora').value = s.hora;
+const dEstado = document.getElementById('dEstado');
+dEstado.value = s.estado || 'Programado';
+
+// Productos
+s.productos = s.productos || [];
+const tb = document.querySelector('#prodTabla tbody');
+function drawProds(){ tb.innerHTML = s.productos.map(p=>`<tr><td>${p.n}</td><td>${p.c}</td></tr>`).join(''); }
+drawProds();
+document.getElementById('addProd').onclick = ()=>{
+  const n = document.getElementById('prodNombre').value.trim();
+  const c = document.getElementById('prodCant').value.trim();
+  if(!n||!c) return;
+  s.productos.push({n,c}); drawProds(); store.set('servicios', servicios);
+  document.getElementById('prodNombre').value=''; document.getElementById('prodCant').value='';
+};
+
+// Firma
+const canvas = document.getElementById('firma');
+const ctx = canvas.getContext('2d');
+let drawing=false;
+canvas.addEventListener('pointerdown', e=>{drawing=true; ctx.beginPath(); ctx.moveTo(e.offsetX,e.offsetY)});
+canvas.addEventListener('pointermove', e=>{ if(!drawing) return; ctx.lineTo(e.offsetX,e.offsetY); ctx.stroke(); });
+canvas.addEventListener('pointerup', ()=> drawing=false);
+document.getElementById('limpiarFirma').onclick = ()=>{ ctx.clearRect(0,0,canvas.width,canvas.height); };
+
+// Guardar
+document.getElementById('guardarFirma').onclick = ()=>{
+  s.estado = dEstado.value;
+  s.firma = canvas.toDataURL();
+  store.set('servicios', servicios);
+  alert('Cambios guardados');
+};
+</script>
+</body>
+</html>
+

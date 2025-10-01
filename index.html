@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">    
+<head>    
+  <meta charset="utf-8" />    
+  <meta name="viewport" content="width=device-width,initial-scale=1" />    
+  <title>Sistema de Gestión Ambiental - Inicio</title>    
+  <link rel="stylesheet" href="style.css">    
+
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; }
+    a { text-decoration:none; }
+
+    /* HEADER */
+    .site-header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 20px;
+      background:#225515;
+      color:#fff;
+      position:relative;
+      z-index:100;
+    }
+    .brand { display:flex; align-items:center; }
+    .brand-text .small { font-size:0.8rem; }
+    .brand-text .big { font-size:1.2rem; font-weight:bold; }
+
+    /* MENU TRES PUNTICOS */
+    .dots-btn { display:flex; flex-direction:column; justify-content:space-between; width:24px; height:24px; background:none; border:none; cursor:pointer; padding:0; }
+    .dots-btn .dot { width:6px; height:6px; background-color:#fff; border-radius:50%; }
+    .dropdown {
+      position:absolute;
+      top:60px;
+      right:20px;
+      background:#ecf0f1;
+      border-radius:8px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.2);
+      display:none;
+      min-width:200px;
+      z-index:100;
+      flex-direction:column;
+    }
+    .dropdown a, .dropdown button {
+      display:block;
+      padding:10px 15px;
+      text-decoration:none;
+      color:#089903;
+      border-bottom:1px solid #122915;
+      background:none;
+      text-align:left;
+      width:100%;
+    }
+    .dropdown a:hover, .dropdown button:hover { background:#089903; color:#122915; }
+    .submenu { display:none; padding-left:15px; flex-direction:column; }
+    .submenu a { border:none; padding:8px 15px; }
+
+    /* SLIDER HERO */
+    .slide { position:relative; width:100%; height:60vh; overflow:hidden; }
+    .slide { display:none; width:100%; height:100%; position:relative; }
+    .slide.active { display:block; }
+    .slide img { width:100%; height:100%; object-fit:cover; }
+    .slide-text {
+      position: adsolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 3rem;
+      background: rgba(0,0,0,0.5);
+      padding: 20px 30px;
+      border-radius: 5px;
+      text-align: center;
+      width: 90%;
+    }
+    .prev, .next {
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      font-size:2rem;
+      color:#fff;
+      background: rgba(0,0,0,0.5);
+      padding:5px 10px;
+      cursor:pointer;
+      border-radius:3px;
+      z-index:10;
+    }
+    .prev { left:10px; }
+    .next { right:10px; }
+
+    /* HERO CONTENIDO ABAJO DEL SLIDER */
+    .hero-content {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-around;
+      align-items:flex-start;
+      padding:20px;
+      max-width:1200px;
+      margin:auto;
+    }
+    .hero-left, .hero-right { flex:1 1 400px; margin:10px; }
+
+    .benefits { list-style:none; padding:0; }
+    .benefits li { display:flex; margin:10px 0; align-items:flex-start; }
+    .icon.circle { width:40px; height:40px; background:#089903; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.5rem; margin-right:10px; }
+
+    .phone-card { 
+      background:#ecf0f1; 
+      border-radius:10px; 
+      padding:25px; 
+      text-align:center;
+      max-width:400px; 
+      margin:auto; 
+    }
+
+    .login-panel { display:flex; flex-direction:column; align-items:center; }
+
+    /* 🔹 Ajuste de inputs del login */
+    .login-form input {
+      width: 100%;
+      max-width: 350px;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .btn.primary {
+      width: 100%;
+      max-width: 350px;
+      padding: 14px;
+      background:#089903;
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      margin-top:10px;
+      font-size: 16px;
+    }
+
+    .login-links { 
+      display:flex; 
+      flex-direction:column; 
+      align-items:center;
+      margin-top:15px; 
+      gap:8px;
+    }
+    .login-links a { font-size:0.95rem; }
+
+    @media(max-width:768px){
+      .hero-content { flex-direction:column; align-items:center; }
+      .slide-text { font-size:1.5rem; bottom:10px; left:10px; }
+      .prev, .next { font-size:1.5rem; }
+      .phone-card { width: 90%; }
+    }
+  </style>
+</head>
+
+<body>    
+  <header class="site-header">    
+    <div class="brand">    
+      <img src="media/camaleon.png" alt="Logo" class="logo" style="max-height:60px;">    
+      <div class="brand-text">
+        <div class="small">SISTEMA DE GESTIÓN</div>
+        <div class="big">AMBIENTAL</div>
+      </div>    
+    </div>
+
+    <!-- Botón tres punticos -->
+    <button id="dotsBtn" class="dots-btn" aria-label="Abrir menú">    
+      <span class="dot"></span>    
+      <span class="dot"></span>    
+      <span class="dot"></span>    
+    </button>
+
+    <!-- Menú desplegable -->
+    <nav id="dropdownMenu" class="dropdown">
+      <a href="registro.html">Registro</a>    
+      <a href="login.html">Inicio de sesión</a>    
+      <a href="mision.html">Misión</a>    
+      <a href="vision.html">Visión</a>    
+      <button class="submenu-toggle" id="serviciosToggle">Servicios ▸</button>
+      <div id="serviciosSub" class="submenu">    
+        <a href="fumigacion.html">Fumigación</a>    
+        <a href="desinfeccion.html">Desinfección</a>    
+        <a href="roedores.html">Control de roedores</a>    
+        <a href="palomas.html">Control de palomas</a>    
+        <a href="murcielagos.html">Control de murciélagos</a>    
+      </div>    
+      <a href="reportes.html">Reportes</a>
+      <a href="facturacion.html">Facturación</a>
+      <a href="gestion-clientes.html">Gestión de Clientes</a>
+      <a href="gestion-servicios.html">Gestión de Servicios</a>
+      <a href="tecnicas.html">Gestión de Técnicas</a>
+      <a href="gestion-administrativa.html">Gestión Administrativa</a>
+      <a href="soporte.html">Soporte / Chat</a>
+      <a href="capacitacion.html">Centro de capacitación</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="logout.html" class="danger">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <!-- SLIDER -->
+  <div class="slider">
+    <div class="slide active">
+      <img src="media/slider1.jpg" alt="Slide 1">
+      <div class="slide-text">Gestión Ambiental Inteligente</div>
+    </div>
+    <div class="slide">
+      <img src="media/slider2.jpg" alt="Slide 2">
+      <div class="slide-text">Servicios Profesionales Certificados</div>
+    </div>
+    <div class="slide">
+      <img src="media/slider3.jpg" alt="Slide 3">
+      <div class="slide-text">Tecnología y Sostenibilidad</div>
+    </div>
+    <div class="slide">
+      <img src="media/slider4.jpg" alt="Slide 4">
+      <div class="slide-text">Tu Empresa Siempre Protegida</div>
+    </div>
+    <span class="prev" onclick="prevSlide()">&#10094;</span>
+    <span class="next" onclick="nextSlide()">&#10095;</span>
+  </div>
+
+  <!-- CONTENIDO ABAJO DEL SLIDER -->
+  <div class="hero-content">
+    <section class="hero-left">
+      <div class="lead-card"> 
+        <h1>SISTEMA DE GESTION AMBIENTAL</h1> 
+        <p class="lead-desc">Software para operaciones de control de plagas, diseñado para gestionar servicios comerciales, industriales y auditorías. Optimiza operaciones de campo, entrega información eficiente y reduce costos operativos.</p> 
+        <ul class="benefits">
+          <li><div class="icon circle">👍</div><div><h3>Fácil de usar</h3><p>Aplicación intuitiva que requiere poco entrenamiento.</p></div></li>
+          <li><div class="icon circle">⏱️</div><div><h3>Ahorra tiempo y costos</h3><p>Reportes automáticos y gestión en tiempo real.</p></div></li>
+          <li><div class="icon circle">🎧</div><div><h3>Atención al cliente</h3><p>Soporte 24/7 y guía dentro de la app.</p></div></li>
+        </ul>
+        <a href="registro.html" class="btn primary" style="display:inline-block; margin-top:15px;">AGENDAR UNA SECCIÓN</a>
+      </div>
+    </section>
+
+    <section class="hero-right">
+      <div class="phone-card">
+        <div class="login-panel">
+          <img src="media/camaleon.png" alt="logo" class="mini-logo" style="max-height:70px; margin-bottom:10px;">
+          <h2>INICIAR SESIÓN</h2>
+          <form id="loginForm" class="login-form" action="login.html" method="get" novalidate>
+            <input id="email" name="email" type="email" placeholder="Correo electrónico" required>
+            <input id="password" name="password" type="password" placeholder="Contraseña" required minlength="6">
+            <button type="submit" class="btn primary">INICIAR SESIÓN</button>
+          </form>
+          <div class="login-links">
+            <a href="forgot.html">¿Has olvidado tu contraseña?</a>
+            <a href="registro.html">Registrarse</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer" style="text-align:center; padding:20px; background:#1a472a; color:#fff;">
+    <p>© 2025 Sistema de Gestión Ambiental — soluciones sostenibles para tu empresa</p>
+  </footer>
+
+  <script>
+    // MENU TRES PUNTICOS
+    const dotsBtn = document.getElementById('dotsBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const serviciosToggle = document.getElementById('serviciosToggle');
+    const serviciosSub = document.getElementById('serviciosSub');
+
+    dotsBtn.addEventListener('click', () => {
+      dropdownMenu.style.display = dropdownMenu.style.display === 'flex' ? 'none' : 'flex';
+      dropdownMenu.style.flexDirection = 'column';
+    });
+
+    serviciosToggle.addEventListener('click', () => {
+      serviciosSub.style.display = serviciosSub.style.display === 'flex' ? 'none' : 'flex';
+      serviciosSub.style.flexDirection = 'column';
+    });
+
+    document.addEventListener('click', function(event) {
+      if (!dropdownMenu.contains(event.target) && !dotsBtn.contains(event.target)) {
+        dropdownMenu.style.display = 'none';
+        serviciosSub.style.display = 'none';
+      }
+    });
+
+    // SLIDER
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    setInterval(nextSlide, 5000);
+  </script>
+</body>
+</html>

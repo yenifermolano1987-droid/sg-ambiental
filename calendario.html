@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendario / Agenda</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+
+  .form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  #cal {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Estilos básicos de calendario */
+  .calendar {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+  }
+
+  .calendar th {
+    background: #2e4d26;
+    color: white;
+    padding: 10px;
+  }
+
+  .calendar td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+  }
+
+  .calendar td:hover {
+    background: #c8e6c9;
+  }
+
+  .calendar .has-event {
+    background: #81c784;
+    font-weight: bold;
+    color: white;
+    border-radius: 8px;
+  }
+
+  .calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .calendar-controls button {
+    background: #2e4d26;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .calendar-controls button:hover {
+    background: #1b3216;
+  }
+
+  .calendar-controls h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+<!-- Encabezado global -->
+<header class="header">
+  <div class="brand">
+    <img src="media/logo1.png" alt="Logo">
+    <div>
+      <div style="font-size:11px;opacity:.85;font-weight:700">SISTEMA DE GESTIÓN</div>
+      <h1>Calendario / Agenda</h1>
+    </div>
+  </div>
+  <button class="menu-trigger" onclick="toggleMenu()">⋮</button>
+</header>
+
+<!-- Menú desplegable -->
+<nav class="dropdown" id="menu">
+  <div class="group-title">Navegación</div>
+  <a href="registro.html">Registro</a>
+  <a href="login.html">Inicio de sesión</a>
+  <a href="mision.html">Misión</a>
+  <a href="vision.html">Visión</a>
+  <button onclick="toggleSub('sub-servicios')">Servicios ▸</button>
+  <div class="submenu" id="sub-servicios">
+    <a href="control-plagas.html">Control de plagas</a>
+    <a href="desinfeccion.html">Desinfección</a>
+    <a href="limpieza-tanques.html">Limpieza de tanques</a>
+    <a href="otros-servicios.html">Otros servicios</a>
+  </div>
+  <a href="gestion-clientes.html">Gestión de Clientes</a>
+  <a href="index.html">Gestión de Servicios</a>
+  <a href="tecnicas.html">Técnicas</a>
+  <button onclick="toggleSub('sub-reportes')">Reportes y Seguimiento ▸</button>
+  <div class="submenu" id="sub-reportes">
+    <a href="reportes.html#estadisticas">Estadísticas y gráficos</a>
+    <a href="reportes.html#mensuales">Reportes mensuales/anuales</a>
+    <a href="reportes.html#certificados">Certificados de aplicación</a>
+    <a href="reportes.html#agenda">Agenda / Calendario histórico</a>
+  </div>
+  <button onclick="toggleSub('sub-admin')">Pantalla Administrativa ▸</button>
+  <div class="submenu" id="sub-admin">
+    <a href="administrativa.html#inventario">Inventario</a>
+    <a href="administrativa.html#finanzas">Finanzas</a>
+    <a href="administrativa.html#rrhh">Recursos humanos</a>
+  </div>
+  <a href="soporte.html">Soporte / Chat interno</a>
+  <a href="capacitacion.html">Centro de capacitación</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="logout.html">Cerrar sesión</a>
+</nav>
+
+<div class="container">
+  <div class="form">
+    <div id="cal"></div>
+  </div>
+</div>
+
+<script type="module">
+import {renderCalendar, store} from './app.js';
+const cont = document.getElementById('cal');
+let d=new Date(); let y=d.getFullYear(), m=d.getMonth();
+function draw(){
+  const servicios = store.get('servicios', []);
+  const dates = [...new Set(servicios.map(s=>s.fecha))];
+  const api = renderCalendar(cont, y, m, dates);
+  api.prevBtn.onclick = ()=>{ if(--m<0){m=11;y--;} draw(); };
+  api.nextBtn.onclick = ()=>{ if(++m>11){m=0;y++;} draw(); };
+  api.onDateClick((date)=>{
+    location.href = 'historial-servicios.html?fecha='+date;
+  });
+}
+draw();
+</script>
+</body>
+</html>
+

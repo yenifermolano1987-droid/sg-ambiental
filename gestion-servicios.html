@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Servicios</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 25px;
+      background: #225515;
+      color: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      height: 60px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .brand div:first-child {
+      font-size: 12px;
+      opacity: 0.9;
+      font-weight: 700;
+    }
+
+    /* Botón menú */
+    .menu-btn {
+      font-size: 28px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #fff;
+    }
+
+    /* Menú desplegable */
+    .dropdown-menu {
+      position: absolute;
+      top: 70px;
+      right: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      display: none;
+      min-width: 220px;
+      overflow: hidden;
+      z-index: 100;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 12px 15px;
+      text-decoration: none;
+      color: #333;
+      border-bottom: 1px solid #eee;
+      font-size: 15px;
+    }
+
+    .dropdown-menu a:hover {
+      background: #2e4d26;
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #eaf8ed;
+      padding: 25px;
+      margin: 20px auto;
+      border-radius: 12px;
+      max-width: 1100px;
+    }
+
+    .hero .copy {
+      flex: 1 1 300px;
+      margin-right: 20px;
+    }
+
+    .hero h2 {
+      margin-bottom: 12px;
+      font-size: 26px;
+      color: #2e4d26;
+    }
+
+    .hero p {
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    .icon-btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #2e4d26;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .btn, .btn.outline {
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .btn {
+      background: #27f10c;
+      color: #132210;
+    }
+
+    .btn.outline {
+      border: 2px solid #2e4d26;
+      color: #2e4d26;
+      background: none;
+    }
+
+    /* Contenedor de módulos */
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    h2.section-title {
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: #2e4d26;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-decoration: none;
+      color: #222;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+      color: #2e4d26;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    /* Imagen hero */
+    .hero img {
+      max-width: 220px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero img {
+        align-self: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <img src="media/camaleon.png" alt="Logo">
+      <div>
+        <div>SISTEMA DE GESTIÓN</div>
+        <h1>Gestión de Servicios</h1>
+      </div>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+  </header>
+
+  <!-- Menú desplegable -->
+  <div class="dropdown-menu" id="dropdownMenu">
+    <a href="index.html">Inicio</a>
+    <a href="programar-servicio.html">Programar Servicio</a>
+    <a href="historial-servicios.html">Historial de Servicios</a>
+    <a href="contacto.html">Contacto</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="copy">
+      <h2>Planifica, ejecuta y da seguimiento</h2>
+      <p>Calendario, programación, detalle y el historial de todos los servicios en un solo lugar.</p>
+      <div class="search-bar">
+        <input id="buscaServicio" type="text" placeholder="Buscar servicio o cliente...">
+        <button class="icon-btn" onclick="document.getElementById('buscaServicio').focus()">🔍</button>
+        <a class="icon-btn" href="calendario.html" title="Calendario">📅</a>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="programar-servicio.html">Programar Servicio</a>
+        <a class="btn outline" href="historial-servicios.html">Historial</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenedor de módulos -->
+  <div class="container">
+    <h2 class="section-title">Módulos</h2>
+    <section class="grid">
+      <a class="card" href="calendario.html">
+        <h3>Calendario / Agenda</h3>
+        <p>Mes a mes con marcadores.</p>
+      </a>
+      <a class="card" href="programar-servicio.html">
+        <h3>Programar Servicio</h3>
+        <p>Fecha, hora y técnico.</p>
+      </a>
+      <a class="card" href="detalle-servicio.html">
+        <h3>Detalle del Servicio</h3>
+        <p>Estado, fotos, firma y productos.</p>
+      </a>
+      <a class="card" href="historial-servicios.html">
+        <h3>Historial de Servicios</h3>
+        <p>Filtros y exportación.</p>
+      </a>
+    </section>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('dropdownMenu');
+      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    }
+
+    document.addEventListener('click', function(event) {
+      const menu = document.getElementById('dropdownMenu');
+      const btn = document.querySelector('.menu-btn');
+      if (!menu.contains(event.target) && !btn.contains(event.target)) {
+        menu.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

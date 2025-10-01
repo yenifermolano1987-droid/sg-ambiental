@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registro de Técnicas</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #225515; /* verde */
+      color: white;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      height: 45px; /* igual a otras pantallas */
+    }
+
+    .menu-trigger {
+      font-size: 22px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .form label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    .form input,
+    .form select,
+    .form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .col {
+      flex: 1;
+    }
+
+    .btn {
+      margin-top: 20px;
+      background: #27f10c;
+      color: #132210;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #1a3614;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+  </style>
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+<!-- Encabezado global -->
+<header class="header">
+  <div class="brand">
+    <img src="media/camaleon.png" alt="Logo">
+    <div>
+      <div style="font-size:11px;opacity:.85;font-weight:700">SISTEMA DE GESTIÓN</div>
+      <h1 style="margin:0;font-size:20px">Registro de Técnicas</h1>
+    </div>
+  </div>
+  <button class="menu-trigger" onclick="toggleMenu()">⋮</button>
+</header>
+
+<!-- Menú desplegable -->
+<nav class="dropdown" id="menu">
+  <div class="group-title">Navegación</div>
+  <a href="registro.html">Registro</a>
+  <a href="login.html">Inicio de sesión</a>
+  <a href="mision.html">Misión</a>
+  <a href="vision.html">Visión</a>
+  <button onclick="toggleSub('sub-servicios')">Servicios ▸</button>
+  <div class="submenu" id="sub-servicios">
+    <a href="control-plagas.html">Control de plagas</a>
+    <a href="desinfeccion.html">Desinfección</a>
+    <a href="limpieza-tanques.html">Limpieza de tanques</a>
+    <a href="otros-servicios.html">Otros servicios</a>
+  </div>
+  <a href="gestion-clientes.html">Gestión de Clientes</a>
+  <a href="index.html">Gestión de Servicios</a>
+  <a href="tecnicas.html">Técnicas</a>
+  <button onclick="toggleSub('sub-reportes')">Reportes y Seguimiento ▸</button>
+  <div class="submenu" id="sub-reportes">
+    <a href="reportes.html#estadisticas">Estadísticas y gráficos</a>
+    <a href="reportes.html#mensuales">Reportes mensuales/anuales</a>
+    <a href="reportes.html#certificados">Certificados de aplicación</a>
+    <a href="reportes.html#agenda">Agenda / Calendario histórico</a>
+  </div>
+  <button onclick="toggleSub('sub-admin')">Pantalla Administrativa ▸</button>
+  <div class="submenu" id="sub-admin">
+    <a href="administrativa.html#inventario">Inventario</a>
+    <a href="administrativa.html#finanzas">Finanzas</a>
+    <a href="administrativa.html#rrhh">Recursos humanos</a>
+  </div>
+  <a href="soporte.html">Soporte / Chat interno</a>
+  <a href="capacitacion.html">Centro de capacitación</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="logout.html">Cerrar sesión</a>
+</nav>
+
+<!-- Contenido principal -->
+<div class="container">
+  <form class="form" id="fTec">
+    <div class="row">
+      <div class="col">
+        <label>Nombre de la técnica</label>
+        <input id="tNombre" data-required>
+        <div class="error"></div>
+      </div>
+      <div class="col">
+        <label>Categoría</label>
+        <select id="tCat" data-required>
+          <option value="">Seleccione…</option>
+          <option>Control de plagas</option>
+          <option>Desinfección</option>
+          <option>Limpieza de tanques</option>
+          <option>Otro</option>
+        </select>
+        <div class="error"></div>
+      </div>
+    </div>
+
+    <label>Descripción</label>
+    <textarea id="tDesc" rows="4" data-required></textarea>
+    <div class="error"></div>
+
+     <!-- Subir foto con ícono de cámara -->
+    <div class="subir-foto">
+      <label for="fotoInput" class="foto-label">
+        <i class="fas fa-camera"></i> Subir Foto
+      </label>
+      <input type="file" id="fotoInput" accept="image/*">
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Duración estimada (min)</label>
+        <input id="tDur" type="number" data-required>
+        <div class="error"></div>
+      </div>
+      <div class="col">
+        <label>Riesgo</label>
+        <select id="tRisk" data-required>
+          <option value="">Seleccione…</option>
+          <option>Bajo</option>
+          <option>Medio</option>
+          <option>Alto</option>
+        </select>
+        <div class="error"></div>
+      </div>
+    </div>
+
+    <!-- NUEVO CAMPO PRODUCTO -->
+    <div class="row">
+      <div class="col">
+        <label>Producto a utilizar</label>
+        <input id="tProducto" placeholder="Ej: Solfac, K-Othrine" data-required>
+        <div class="error"></div>
+      </div>
+      <div class="col">
+        <label>Equipo a utilizar</label>
+        <input id="tEquipo" placeholder="Ej: Motomochila" data-required>
+        <div class="error"></div>
+      </div>
+    </div>
+
+    <button class="btn" type="submit">Guardar técnica</button>
+  </form>
+</div>
+
+<script type="module">
+import {validate, store} from './app.js';
+const f = document.getElementById('fTec');
+f.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  if(!validate(f)) return;
+  const arr = store.get('tecnicas', []);
+  arr.unshift({
+    id:'t'+Date.now(),
+    nombre:tNombre.value.trim(),
+    categoria:tCat.value,
+    descripcion:tDesc.value.trim(),
+    dur:tDur.value,
+    riesgo:tRisk.value,
+    producto:tProducto.value.trim(),
+    equipo:tEquipo.value.trim()
+  });
+  store.set('tecnicas', arr);
+  alert('Técnica guardada');
+  location.href='consultar-tecnicas.html';
+});
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,280 @@
+/* RESET */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+a {
+  text-decoration: none;
+}
+
+/* HEADER */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: #1a472a; /* verde oscuro */
+  color: #fff;
+  position: relative;
+  z-index: 100;
+}
+.brand {
+  display: flex;
+  align-items: center;
+}
+.logo {
+  height: 60px; /* tamaño fijo del logo camaleón */
+  width: auto;
+  margin-right: 10px;
+}
+.brand-text .small {
+  font-size: 0.8rem;
+}
+.brand-text .big {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Mini logo en el login */
+.mini-logo {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+/* MENU TRES PUNTICOS */
+.dots-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.dots-btn .dot {
+  width: 6px;
+  height: 6px;
+  background-color: #fff;
+  border-radius: 50%;
+}
+.dropdown {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  background: #ecf0f1;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  display: none;
+  min-width: 200px;
+  z-index: 100;
+  flex-direction: column;
+}
+.dropdown a, .dropdown button {
+  display: block;
+  padding: 10px 15px;
+  color: #089903;
+  border-bottom: 1px solid #122915;
+  background: none;
+  text-align: left;
+  width: 100%;
+}
+.dropdown a:hover, .dropdown button:hover {
+  background: #089903;
+  color: #122915;
+}
+.submenu {
+  display: none;
+  padding-left: 15px;
+  flex-direction: column;
+}
+.submenu a {
+  border: none;
+  padding: 8px 15px;
+}
+
+/* SLIDER HERO */
+.slide {
+    position: relative;
+  width: 100%;
+  height: 100vh; /* alto pantalla completa */
+  overflow: hidden;
+}
+.slide.active {
+  display: block;
+}
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Ajustes generales del texto en el slider */
+.slide-text {
+  position: absolute;
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  width: 90%;  /* ancho adaptable para no cortarse en pantallas pequeñas */
+  line-height: 1.3;
+  word-wrap: break-word;
+}
+
+/* Ajustes responsivos del slider */
+@media(max-width:768px) {
+  .slide-text {
+    font-size: 1.2rem;        /* letra más pequeña */
+    width: 90%;               /* ocupa casi todo el ancho */
+    left: 50%;                /* centrado horizontal */
+    top: 50%;                 /* centrado vertical */
+    transform: translate(-50%, -50%);
+    text-align: center;       /* centrado el contenido */
+    line-height: 1.4;         /* mejor lectura */
+    padding: 0 10px;          /* no se pegue a los bordes */
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 480px) {
+  .slide-text {
+    font-size: 1.2rem;      /* tamaño para móviles medianos */
+    width: 95%;
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 412px) {
+  .slide-text {
+    font-size: 1rem;        /* tamaño para móviles pequeños */
+    width: 95%;
+    padding: 0 6px;
+    text-align: center;/
+  }
+}
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: #fff;
+  background: rgba(0,0,0,0.5);
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  z-index: 10;
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* HERO CONTENIDO ABAJO DEL SLIDER */
+.hero-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+.hero-left, .hero-right {
+  flex: 1 1 400px;
+  margin: 10px;
+}
+.benefits {
+  list-style: none;
+  padding: 0;
+}
+.benefits li {
+  display: flex;
+  margin: 10px 0;
+  align-items: flex-start;
+}
+.icon.circle {
+  width: 40px;
+  height: 40px;
+  background: #089903;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  margin-right: 10px;
+}
+.phone-card {
+  background: #ecf0f1;
+  border-radius: 10px;
+  padding: 20px;
+}
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.login-form input {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+.btn.primary {
+  width: 100%;
+  padding: 10px;
+  background: #089903;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 10px;
+}
+.login-links a {
+  font-size: 0.9rem;
+}
+
+/* FOOTER */
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  background: #1a472a;
+  color: #fff;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .hero-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .slide-text {
+    font-size: 1.2rem;
+    bottom: 10px;
+    left: 10px;
+  }
+  .prev, .next {
+    font-size: 1.5rem;
+  }
+  .logo {
+    height: 40px; /* logo más pequeño en móviles */
+  }
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* a partir de tablets/PC, forzar 2 columnas */
+  }
+}

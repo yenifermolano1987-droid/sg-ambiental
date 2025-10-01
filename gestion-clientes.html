@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gestión de Clientes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #225515; /* misma franja verde */
+      color: white;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      height: 45px; /* mismo tamaño que en servicios */
+    }
+
+    .menu-trigger {
+      font-size: 22px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    h3 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 14px;
+      display: block;
+      margin-top: 12px;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .btn {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: #089903;
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #066d02;
+    }
+
+    .btn.outline {
+      background: transparent;
+      border: 1px solid #089903;
+      color: #089903;
+    }
+
+    .btn.outline:hover {
+      background: #089903;
+      color: #fff;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .col {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    table th, table td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    table th {
+      background: #089903;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    table tr:hover {
+      background: #f1f1f1;
+    }
+
+    #q {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+<!-- Encabezado global -->
+<header class="header">
+  <div class="brand">
+    <img src="media/camaleon.png" alt="Logo">
+    <div>
+      <div style="font-size:11px;opacity:.85;font-weight:700">SISTEMA DE GESTIÓN</div>
+      <h1 style="margin:0;font-size:20px">Gestión de Clientes</h1>
+    </div>
+  </div>
+  <button class="menu-trigger" onclick="toggleMenu()">⋮</button>
+</header>
+
+<!-- Menú desplegable -->
+<nav class="dropdown" id="menu">
+  <div class="group-title">Navegación</div>
+  <a href="registro.html">Registro</a>
+  <a href="login.html">Inicio de sesión</a>
+  <a href="mision.html">Misión</a>
+  <a href="vision.html">Visión</a>
+  <button onclick="toggleSub('sub-servicios')">Servicios ▸</button>
+  <div class="submenu" id="sub-servicios">
+    <a href="control-plagas.html">Control de plagas</a>
+    <a href="desinfeccion.html">Desinfección</a>
+    <a href="limpieza-tanques.html">Limpieza de tanques</a>
+    <a href="otros-servicios.html">Otros servicios</a>
+  </div>
+  <a href="gestion-clientes.html">Gestión de Clientes</a>
+  <a href="index.html">Gestión de Servicios</a>
+  <a href="tecnicas.html">Técnicas</a>
+  <button onclick="toggleSub('sub-reportes')">Reportes y Seguimiento ▸</button>
+  <div class="submenu" id="sub-reportes">
+    <a href="reportes.html#estadisticas">Estadísticas y gráficos</a>
+    <a href="reportes.html#mensuales">Reportes mensuales/anuales</a>
+    <a href="reportes.html#certificados">Certificados de aplicación</a>
+    <a href="reportes.html#agenda">Agenda / Calendario histórico</a>
+  </div>
+  <button onclick="toggleSub('sub-admin')">Pantalla Administrativa ▸</button>
+  <div class="submenu" id="sub-admin">
+    <a href="administrativa.html#inventario">Inventario</a>
+    <a href="administrativa.html#finanzas">Finanzas</a>
+    <a href="administrativa.html#rrhh">Recursos humanos</a>
+  </div>
+  <a href="soporte.html">Soporte / Chat interno</a>
+  <a href="capacitacion.html">Centro de capacitación</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="logout.html">Cerrar sesión</a>
+</nav>
+
+<div class="container">
+  <div class="row">
+    <form class="form col" id="fC">
+      <h3>Nuevo / Editar Cliente</h3>
+      <label>Nombre</label><input id="cNom" data-required><div class="error"></div>
+      <label>Documento</label><input id="cDoc" data-required><div class="error"></div>
+      <label>Dirección</label><input id="cDir" data-required><div class="error"></div>
+      <label>Teléfono</label><input id="cTel">
+      <label>Correo</label><input id="cMail" type="email"><div class="error"></div>
+      <button class="btn" type="submit">Guardar</button>
+    </form>
+
+    <div class="col">
+      <div class="form">
+        <div class="row">
+          <div class="col"><input id="q" placeholder="Buscar cliente…"></div>
+          <div class="col"><button class="btn" onclick="document.getElementById('fC').reset()">Nuevo</button></div>
+        </div>
+        <table class="table" id="t">
+          <thead><tr><th>Nombre</th><th>Documento</th><th>Acciones</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import {validate, store} from './app.js';
+const f=document.getElementById('fC'), q=document.getElementById('q'), tb=document.querySelector('#t tbody');
+let editId=null;
+function draw(){
+  const arr = store.get('clientes', []);
+  const fil = arr.filter(x=>!q.value || (x.nombre+x.doc).toLowerCase().includes(q.value.toLowerCase()));
+  tb.innerHTML = fil.map(x=>`<tr>
+    <td>${x.nombre}</td><td>${x.doc}</td>
+    <td><button class="btn" data-id="${x.id}" data-a="e">Editar</button>
+        <button class="btn outline" data-id="${x.id}" data-a="d">Eliminar</button></td></tr>`).join('');
+}
+tb.addEventListener('click', (e)=>{
+  const b=e.target.closest('button[data-id]'); if(!b) return;
+  const id=b.dataset.id; const a=b.dataset.a;
+  const arr=store.get('clientes', []);
+  if(a==='d'){ if(confirm('¿Eliminar?')){ store.set('clientes', arr.filter(x=>x.id!==id)); draw(); } return; }
+  const c=arr.find(x=>x.id===id); if(!c) return;
+  editId=id; cNom.value=c.nombre; cDoc.value=c.doc; cDir.value=c.dir; cTel.value=c.tel; cMail.value=c.mail||'';
+});
+q.addEventListener('input', draw);
+f.addEventListener('submit', (e)=>{
+  e.preventDefault(); if(!validate(f)) return;
+  const arr=store.get('clientes', []);
+  const data={ id: editId || ('c'+Date.now()), nombre:cNom.value.trim(), doc:cDoc.value.trim(), dir:cDir.value.trim(), tel:cTel.value.trim(), mail:cMail.value.trim() };
+  if(editId){ const i=arr.findIndex(x=>x.id===editId); if(i>-1) arr[i]=data; } else arr.unshift(data);
+  store.set('clientes', arr); editId=null; f.reset(); draw();
+});
+draw();
+</script>
+</body>
+</html>
+
